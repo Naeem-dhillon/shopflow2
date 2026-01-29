@@ -1,0 +1,22 @@
+<h1>Manage Products</h1>
+
+<table border="1" cellpadding="10">
+  <tr>
+    <th>Name</th>
+    <th>Price</th>
+    <th>Stock</th>
+    <th>Action</th>
+  </tr>
+
+  <% @products.each do |product| %>
+    <tr>
+      <td><%= product.name %></td>
+      <td><%= product.price %></td>
+      <td><%= product.stock %></td>
+      <td>
+        <%= link_to "Edit", edit_product_path(product) %> |
+        <%= link_to "Delete", product_path(product), method: :delete, data: { confirm: "Sure?" } %>
+      </td>
+    </tr>
+  <% end %>
+</table>

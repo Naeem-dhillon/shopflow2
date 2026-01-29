@@ -1,0 +1,14 @@
+<h2>Order #<%= @order.id %></h2>
+<p>Status: <%= @order.status %></p>
+
+<h3>Items:</h3>
+<% @order.order_items.each do |item| %>
+  <div class="order-item">
+    <%= image_tag item.product.image, width: 100 if item.product.image.attached? %>
+    <p><%= item.product.name %></p>
+    <p>Qty: <%= item.quantity %></p>
+    <p>Price: Rs <%= item.price %></p>
+  </div>
+<% end %>
+
+<h3>Total: Rs <%= @order.total_price %></h3>  <!-- <-- changed -->

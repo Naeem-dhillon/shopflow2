@@ -1,0 +1,59 @@
+<h1>🛒 Your Cart</h1>
+
+<% if @cart.cart_items.any? %>
+  <table border="1" cellpadding="10" cellspacing="0">
+    <thead>
+      <tr>
+        <th>Product</th>
+        <th>Price</th>
+        <th>Quantity</th>
+        <th>Total</th>
+        <th>Action</th>
+      </tr>
+    </thead>
+
+    <tbody>
+      <% @cart.cart_items.each do |item| %>
+        <tr>
+          <td><%= item.product.name %></td>
+          <td><%= number_to_currency(item.price, unit: "Rs ", precision: 0) %></td>
+
+          <td>
+            <!-- Quantity update form -->
+            <%= form_with url: cart_item_path(item),
+                          method: :patch,
+                          local: true do %>
+              <%= number_field_tag :quantity, item.quantity, min: 1 %>
+              <%= submit_tag "Update" %>
+            <% end %>
+          </td>
+
+          <td><%= number_to_currency(item.total_price, unit: "Rs ", precision: 0) %></td>
+
+          <td>
+            <%= button_to "Remove",
+                  cart_item_path(item),
+                  method: :delete,
+                  data: { confirm: "Remove this item?" } %>
+          </td>
+        </tr>
+      <% end %>
+    </tbody>
+  </table>
+
+ <h3>Total: <%= number_to_currency(@cart.total_price, unit: "Rs ", precision: 0) %></h3>
+
+
+  <%= button_to "Clear Cart",
+        cart_path,
+        method: :delete,
+        data: { confirm: "Are you sure?" } %>
+
+<% else %>
+  <p>🛒 Cart is empty</p>
+<% end %>
+
+<br>
+<%= link_to "Continue Shopping", products_path %>
+<%= button_to "Place Order", orders_path, method: :post, data: { turbo_frame: "modal" }, class: "btn btn-primary" %>
+

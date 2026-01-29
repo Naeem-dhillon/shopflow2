@@ -1,0 +1,4 @@
+<turbo-frame id="modal">
+  <h2><%= @product.new_record? ? "New Product" : "Edit Product" %></h2>
+  <%= render "form", product: @product %>
+</turbo-frame>

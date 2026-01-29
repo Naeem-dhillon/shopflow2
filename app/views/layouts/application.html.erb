@@ -1,0 +1,21 @@
+<!DOCTYPE html>
+<html>
+  <head>
+    <title>ShopFlow</title>
+    <%= csrf_meta_tags %>
+    <%= csp_meta_tag %>
+
+    <%= stylesheet_link_tag "application.tailwind", "data-turbo-track": "reload" %>
+
+  </head>
+
+  <body>
+    <%= render "shared/navbar" %>
+
+    <main class="container">
+      <%= yield %>
+    </main>
+
+    <%= render "shared/footer" %>
+  </body>
+</html>

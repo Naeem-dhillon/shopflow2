@@ -1,0 +1,49 @@
+<%= form_with model: product, class: "product-form", html: { multipart: true } do |f| %>
+
+  <div class="field">
+    <%= f.label :name, "Product Name" %>
+    <%= f.text_field :name, placeholder: "Enter product name", required: true %>
+  </div>
+
+  <div class="field">
+    <%= f.label :category_id, "Category" %>
+    <%= f.collection_select :category_id, @categories, :id, :name,
+          { prompt: "Select category" }, { required: true } %>
+  </div>
+
+  <div class="field">
+    <%= f.label :price, "Price (Rs)" %>
+    <%= f.number_field :price, step: 0.01, placeholder: "0.00", required: true %>
+  </div>
+
+  <div class="field">
+    <%= f.label :stock, "Stock Quantity" %>
+    <%= f.number_field :stock, min: 0, required: true %>
+  </div>
+
+  <div class="field">
+    <%= f.label :sku, "SKU" %>
+    <%= f.text_field :sku, placeholder: "SKU-12345", required: true %>
+  </div>
+  <div class="field">
+    <%= f.label :image, "Product Image" %>
+    <%= f.file_field :image %>
+  </div> 
+   
+  <div class="field checkbox">
+    <%= f.check_box :active %>
+    <%= f.label :active, "Active product" %>
+  </div>
+
+  <div class="field">
+    <%= f.label :description, "Description" %>
+    <%= f.text_area :description, rows: 4,
+          placeholder: "Product details..." %>
+  </div>
+
+  <div class="actions">
+    <%= f.submit product.new_record? ? "Create Product" : "Update Product",
+          class: "btn-primary" %>
+  </div>
+
+<% end %>

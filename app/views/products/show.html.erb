@@ -1,0 +1,47 @@
+  <h1> Show product detail <h1>
+<h1><%= @product.name %></h1>
+
+<p>
+  <strong>Category:</strong>
+  <%= @product.category.name %>
+</p>
+
+<p>
+  <strong>Price:</strong>
+  <%= number_to_currency(@product.price, unit: "Rs ", precision: 0) %>
+</p>
+
+<p>
+  <strong>Stock:</strong>
+  <%= @product.stock %>
+  <% if @product.stock > 0 %>
+    <span style="color:green;">(In stock)</span>
+  <% else %>
+    <span style="color:red;">(Out of stock)</span>
+  <% end %>
+</p>
+
+<p>
+  <strong>SKU:</strong>
+  <%= @product.sku %>
+</p>
+
+<p>
+  <strong>Status:</strong>
+  <%= @product.active? ? "Active" : "Inactive" %>
+</p>
+
+<hr>
+
+<p>
+  <strong>Description:</strong><br>
+  <%= @product.description.presence || "No description available" %>
+</p>
+
+<hr>
+
+<%= link_to "Back to Products", products_path %> |
+<%= link_to "Edit", edit_product_path(@product) %> |
+<%= button_to "Delete", product_path(@product),
+      method: :delete,
+      data: { confirm: "Are you sure?" } %>

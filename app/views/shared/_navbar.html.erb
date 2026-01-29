@@ -1,0 +1,44 @@
+<nav class="navbar">
+  <!-- LEFT SIDE -->
+  <div class="nav-left">
+    <!-- Brand -->
+    <%= link_to "ShopFlow", (defined?(root_path) ? root_path : "/"), class: "brand" %>
+
+    <!-- Categories Dropdown -->
+    <div class="dropdown">
+      <span class="dropdown-btn">Categories ▾</span>
+
+      <div class="dropdown-content">
+        <% if defined?(Category) %>
+          <% Category.all.each do |category| %>
+            <% if respond_to?(:category_path) %>
+              <%= link_to category.name, category_path(category) %>
+            <% else %>
+              <%= category.name %>
+            <% end %>
+          <% end %>
+        <% end %>
+      </div>
+    </div>
+  </div>
+
+  <!-- RIGHT SIDE -->
+  <div class="nav-right">
+    <!-- Cart Icon -->
+    <% if respond_to?(:cart_path) %>
+      <%= link_to cart_path, class: "cart-icon" do %>
+        🛒
+      <% end %>
+    <% else %>
+      🛒
+    <% end %>
+
+    <!-- AUTH LINKS -->
+    <% if respond_to?(:user_signed_in?) && user_signed_in? %>
+      <%= link_to "Logout", destroy_user_session_path, method: :delete %>
+    <% else %>
+      <%= link_to "Login", new_user_session_path if respond_to?(:new_user_session_path) %>
+      <%= link_to "Signup", new_user_registration_path if respond_to?(:new_user_registration_path) %>
+    <% end %>
+  </div>
+</nav>

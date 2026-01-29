@@ -1,0 +1,29 @@
+<div class="product-card" id="<%= dom_id(product) %>">
+
+  <% if product.image.attached? %>
+    <%= image_tag product.image, width: 150 %>
+  <% else %>
+    <p>No Image</p>
+  <% end %>
+
+  <h3>
+    <%= link_to product.name, product_path(product), data: { turbo: false } %>
+  </h3>
+
+  <p>
+    Category: <%= product.category.name %><br>
+    Price: <%= number_to_currency(product.price, unit: "Rs ", precision: 0) %><br>
+    Stock: <%= product.stock %>
+  </p>
+  <% if current_user.admin? %>
+    <%= link_to "Edit", edit_product_path(product), data: { turbo_frame: "modal" } %>
+
+    <%= button_to "Delete", product_path(product),
+          method: :delete,
+          data: { confirm: "Are you sure?" } %>
+  <% end %>
+  <% unless current_user.admin? %>
+    <%= render "products/add_to_cart", product: product %>
+  <% end %>
+
+</div>

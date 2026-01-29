@@ -1,0 +1,98 @@
+/* Navbar container */
+.navbar {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  background-color: #2c3e50; /* dark blue-grey */
+  padding: 10px 20px;
+  color: white;
+  font-family: Arial, sans-serif;
+}
+
+/* LEFT SIDE */
+.nav-left {
+  display: flex;
+  align-items: center;
+  gap: 20px;
+}
+
+/* Brand link */
+.nav-left .brand {
+  font-size: 24px;
+  font-weight: bold;
+  color: white;
+  text-decoration: none;
+}
+
+/* Categories dropdown */
+.dropdown {
+  position: relative;
+}
+
+.dropdown-btn {
+  cursor: pointer;
+  padding: 5px 10px;
+  background-color: #34495e;
+  border-radius: 5px;
+}
+
+.dropdown-btn:hover {
+  background-color: #3d566e;
+}
+
+.dropdown-content {
+  display: none; /* hidden by default */
+  position: absolute;
+  top: 100%;
+  left: 0;
+  background-color: #34495e;
+  min-width: 150px;
+  border-radius: 5px;
+  overflow: hidden;
+  z-index: 100;
+  box-shadow: 0px 4px 6px rgba(0,0,0,0.2);
+}
+
+.dropdown-content a {
+  display: block;
+  padding: 8px 12px;
+  color: white;
+  text-decoration: none;
+}
+
+.dropdown-content a:hover {
+  background-color: #3d566e;
+}
+
+/* Show dropdown on hover */
+.dropdown:hover .dropdown-content {
+  display: block;
+}
+
+/* RIGHT SIDE */
+.nav-right {
+  display: flex;
+  align-items: center;
+  gap: 15px;
+}
+
+/* Cart Icon */
+.cart-icon {
+  font-size: 20px;
+  color: white;
+  text-decoration: none;
+}
+
+/* Auth links */
+.nav-right a {
+  color: white;
+  text-decoration: none;
+  padding: 5px 10px;
+  border-radius: 5px;
+  transition: background-color 0.2s ease;
+}
+
+.nav-right a:hover {
+  background-color: #3d566e;
+}
+

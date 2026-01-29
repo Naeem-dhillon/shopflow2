@@ -1,0 +1,12 @@
+<h1>My Orders</h1>
+
+<% @orders.each do |order| %>
+  <div class="order-summary">
+    <h3>
+      <%= link_to "Order ##{order.id}", order_path(order) %>
+      — Status: <%= order.status %>
+    </h3>
+    <p>Total: Rs <%= order.total %></p>
+    <p>Placed at: <%= order.created_at.strftime("%d %b %Y, %I:%M %p") %></p>
+  </div>
+<% end %>
